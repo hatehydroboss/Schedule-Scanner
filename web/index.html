@@ -87,6 +87,8 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px s
 .tips { display: grid; gap: 10px; padding: 18px; max-width: 520px; }
 .tips b { font-family: var(--f-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--ice); font-weight: 500; }
 .tips ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: 13.5px; color: var(--muted); }
+.welcome-img { display: block; width: 100%; max-width: 460px; aspect-ratio: 840 / 1000; margin: 0 auto; object-fit: cover; object-position: 60% 25%;
+  -webkit-mask-image: radial-gradient(75% 70% at 55% 42%, #000 50%, transparent 90%); mask-image: radial-gradient(75% 70% at 55% 42%, #000 50%, transparent 90%); }
 .orbits { width: 100%; max-width: 440px; margin: 0 auto; display: block; overflow: visible; }
 .orbits .ring { fill: none; stroke: var(--line-hi); stroke-width: 1; }
 .orbits .shard { filter: drop-shadow(0 0 6px currentColor); }
@@ -204,8 +206,13 @@ select { appearance: none; -webkit-appearance: none; padding-right: 26px;
 
 /* ---------- App: hero ---------- */
 .hero { position: relative; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: center; gap: 8px; padding-block: 40px 24px; min-height: 460px; }
-.hero-art { position: relative; align-self: stretch; display: grid; place-items: center; min-height: 300px; }
-.orbit { width: min(100%, 440px); aspect-ratio: 1; }
+.hero-art { position: relative; align-self: stretch; min-height: 300px; margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px))); }
+.hero-art img { position: absolute; inset: -40px 0 -20px -12%; width: 112%; height: calc(100% + 60px); max-width: none;
+  object-fit: cover; object-position: 60% 30%;
+  -webkit-mask-image: radial-gradient(62% 58% at 62% 42%, #000 55%, transparent 100%);
+          mask-image: radial-gradient(62% 58% at 62% 42%, #000 55%, transparent 100%);
+  filter: saturate(1.08) contrast(1.04); }
+.orbit { display: none; }
 .hero-text { position: relative; z-index: 2; display: grid; gap: 22px; }
 .hero-top { display: flex; align-items: start; gap: 12px; }
 .hero-top .eyebrow { flex: 1; padding-top: 10px; }
@@ -315,10 +322,14 @@ footer { padding-block: 24px 40px; font-family: var(--f-mono); font-size: 11px; 
   .row-actions > .btn { flex: 1 1 100%; }
   h1 { font-size: clamp(34px, 10.5vw, 46px); }
   .orbits { max-width: 300px; }
+  .welcome-img { max-width: none; aspect-ratio: 1; margin: 0 -16px -70px; width: calc(100% + 32px); -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 98%); mask-image: linear-gradient(to bottom, #000 55%, transparent 98%); }
 
   .hero { grid-template-columns: minmax(0, 1fr); gap: 0; padding-block: 0 4px; min-height: 0; }
-  .hero-art { order: -1; min-height: 0; height: min(72vw, 300px); margin-bottom: -40px; }
-  .orbit { width: auto; height: 100%; }
+  .hero-art { order: -1; min-height: 0; height: min(88vw, 360px); margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); }
+  .hero-art img { inset: 0; width: 100%; height: 100%; object-position: 62% 28%;
+    -webkit-mask-image: linear-gradient(to bottom, #000 50%, transparent 98%);
+            mask-image: linear-gradient(to bottom, #000 50%, transparent 98%); }
+  .hero-text { margin-top: -88px; }
   .hero-text { gap: 14px; }
   .eyebrow { font-size: 10.5px; letter-spacing: .1em; }
   .facts { gap: 6px; }
@@ -443,45 +454,8 @@ footer { padding-block: 24px 40px; font-family: var(--f-mono); font-size: 11px; 
       </div>
     </div>
     <div class="welcome-art" aria-hidden="true">
-      <svg class="orbits" viewBox="0 0 400 400" style="transform: rotate(-14deg)" role="img" aria-label="Your courses orbiting your schedule">
-        <defs><linearGradient id="flareGrad"><stop offset="0" stop-color="#ff2e44" stop-opacity="0"/><stop offset=".5" stop-color="#ff2e44"/><stop offset="1" stop-color="#ff2e44" stop-opacity="0"/></linearGradient><radialGradient id="coreGlow"><stop offset="0" stop-color="#ff2e44" stop-opacity=".45"/><stop offset="1" stop-color="#ff2e44" stop-opacity="0"/></radialGradient></defs>
-        <circle class="ring" cx="200" cy="200" r="92"/><circle class="ring" cx="200" cy="200" r="138"/><circle class="ring" cx="200" cy="200" r="184"/>
-        <circle cx="200" cy="200" r="90" fill="url(#coreGlow)"/>
-        <g class="flare"><rect x="-40" y="198.5" width="480" height="3" rx="1.5" fill="url(#flareGrad)"/><rect x="40" y="199.3" width="320" height="1.4" fill="#fff" opacity=".85"/></g>
-        <image class="core" href="icon-512.png" x="150" y="150" width="100" height="100"/>
-        <g class="spin s1"><g class="keep" style="color:#ff2e44">
-          <polygon class="shard" points="270.5,120.7 278.9,140.9 270.5,161.2 262.1,140.9" fill="#ff2e44"/>
-          <circle cx="270.5" cy="140.9" r="18" fill="#ff2e44" opacity=".16"/>
-          <g class="chip"><rect x="247.7" y="163.9" width="45.6" height="20" rx="10"/><text x="270.5" y="177.9" text-anchor="middle">MATH</text></g>
-        </g></g>
-        <g class="spin s1"><g class="keep" style="color:#e8e4e5">
-          <polygon class="shard" points="129.5,243.4 136.0,259.1 129.5,274.9 123.0,259.1" fill="#e8e4e5"/>
-          <circle cx="129.5" cy="259.1" r="16" fill="#e8e4e5" opacity=".16"/>
-          <g class="chip"><rect x="114.1" y="280.1" width="30.8" height="20" rx="10"/><text x="129.5" y="294.1" text-anchor="middle">PE</text></g>
-        </g></g>
-        <g class="spin s2"><g class="keep" style="color:#ff8a96">
-          <polygon class="shard" points="319.5,244.2 329.7,269.0 319.5,293.8 309.3,269.0" fill="#ff8a96"/>
-          <circle cx="319.5" cy="269.0" r="20" fill="#ff8a96" opacity=".16"/>
-          <g class="chip"><rect x="300.4" y="294.0" width="38.2" height="20" rx="10"/><text x="319.5" y="308.0" text-anchor="middle">ENG</text></g>
-        </g></g>
-        <g class="spin s2"><g class="keep" style="color:#8c7bff">
-          <polygon class="shard" points="80.5,108.5 89.8,131.0 80.5,153.5 71.2,131.0" fill="#8c7bff"/>
-          <circle cx="80.5" cy="131.0" r="19" fill="#8c7bff" opacity=".16"/>
-          <g class="chip"><rect x="61.4" y="155.0" width="38.2" height="20" rx="10"/><text x="80.5" y="169.0" text-anchor="middle">SCI</text></g>
-        </g></g>
-        <g class="spin s3"><g class="keep" style="color:#ffffff">
-          <polygon class="shard" points="137.1,9.1 144.5,27.1 137.1,45.1 129.7,27.1" fill="#ffffff"/>
-          <circle cx="137.1" cy="27.1" r="17" fill="#ffffff" opacity=".16"/>
-          <g class="chip"><rect x="114.3" y="49.1" width="45.6" height="20" rx="10"/><text x="137.1" y="63.1" text-anchor="middle">HIST</text></g>
-        </g></g>
-        <g class="spin s3"><g class="keep" style="color:#c2122f">
-          <polygon class="shard" points="232.0,360.9 240.4,381.2 232.0,401.4 223.6,381.2" fill="#c2122f"/>
-          <circle cx="232.0" cy="381.2" r="18" fill="#c2122f" opacity=".16"/>
-          <g class="chip"><rect x="216.6" y="404.2" width="30.8" height="20" rx="10"/><text x="232.0" y="418.2" text-anchor="middle">CS</text></g>
-        </g></g>
-      </svg>
-      <div class="sample-cap">Scan once. Every class falls into place.</div>
-    </div>
+      <img class="welcome-img" src="hero.jpg" alt="">
+          </div>
   </div>
 </div></div>
 
@@ -585,7 +559,7 @@ footer { padding-block: 24px 40px; font-family: var(--f-mono); font-size: 11px; 
         <div class="term-bar"><i id="termBar"></i></div>
       </div>
     </div>
-    <div class="hero-art" aria-hidden="true"><svg class="orbit" id="orbit" viewBox="0 0 400 400"></svg></div>
+    <div class="hero-art"><img src="hero.jpg" alt="Silver-haired girl in a burst of crimson light"><svg class="orbit" id="orbit" viewBox="0 0 400 400" aria-hidden="true"></svg></div>
   </header>
 
   <section id="ttSec" aria-labelledby="weekTitle">
