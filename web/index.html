@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Schedule Scanner</title>
 <meta name="theme-color" content="#050716">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
 @font-face { font-family: "Unbounded"; src: url("fonts/unbounded.woff2") format("woff2"); font-weight: 200 900; font-display: swap; }
 @font-face { font-family: "Manrope"; src: url("fonts/manrope.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
@@ -83,16 +85,20 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px s
 .tips { display: grid; gap: 10px; padding: 18px; max-width: 520px; }
 .tips b { font-family: var(--f-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--ice); font-weight: 500; }
 .tips ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: 13.5px; color: var(--muted); }
-.sample { position: relative; padding: 16px 16px 12px; font-family: var(--f-mono); font-size: 10.5px; color: #c7d3ff; line-height: 1.7; overflow: hidden;
-  transform: rotate(-2deg); background: linear-gradient(160deg, rgba(230, 236, 255, .09), rgba(230, 236, 255, .03)); }
-.sample .r { display: grid; grid-template-columns: 52px 1fr 52px 24px 1fr 46px 12px; gap: 6px; white-space: nowrap; }
-.sample .r span { overflow: hidden; text-overflow: ellipsis; }
-.sample .t { font-weight: 700; text-decoration: underline; margin-bottom: 4px; }
-.sample .scanline { position: absolute; left: 0; right: 0; height: 40px; top: 0;
-  background: linear-gradient(to bottom, transparent, rgba(159, 220, 255, .22), transparent); border-bottom: 1px solid rgba(159, 220, 255, .7);
-  animation: scan 3.2s ease-in-out infinite; }
-@keyframes scan { 0% { top: -40px; } 100% { top: 100%; } }
-.sample-cap { margin-top: 14px; text-align: center; font-size: 12px; color: var(--muted); }
+.orbits { width: 100%; max-width: 440px; margin: 0 auto; display: block; overflow: visible; }
+.orbits .ring { fill: none; stroke: var(--line-hi); stroke-width: 1.2; stroke-dasharray: 2 6; stroke-linecap: round; }
+.orbits .spin { transform-box: view-box; transform-origin: 200px 200px; animation: orbit linear infinite; }
+.orbits .s1 { animation-duration: 16s; } .orbits .s2 { animation-duration: 26s; animation-direction: reverse; } .orbits .s3 { animation-duration: 38s; }
+.orbits .keep { transform-box: fill-box; transform-origin: center; animation: orbit linear infinite reverse; }
+.orbits .s2 .keep { animation-direction: normal; }
+.orbits .s1 .keep { animation-duration: 16s; } .orbits .s2 .keep { animation-duration: 26s; } .orbits .s3 .keep { animation-duration: 38s; }
+.orbits .chip rect { fill: rgba(8, 12, 40, .92); stroke: currentColor; stroke-width: 1.2; }
+.orbits .chip text { fill: var(--fg); font: 700 11px var(--f-mono); letter-spacing: .04em; }
+.orbits .core { animation: breathe 4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes orbit { to { transform: rotate(360deg); } }
+@keyframes breathe { 50% { transform: scale(1.04); } }
+@media (prefers-reduced-motion: reduce) { .orbits .spin, .orbits .keep, .orbits .core { animation: none; } }
+.sample-cap { margin-top: 30px; text-align: center; font-size: 12px; color: var(--muted); }
 
 /* ---------- Preview / scanning ---------- */
 .flow { max-width: 720px; margin: 0 auto; padding-block: 24px 40px; display: grid; gap: 18px; }
@@ -302,8 +308,7 @@ footer { padding-block: 24px 40px; font-family: var(--f-mono); font-size: 11px; 
   .row-actions .actions .btn { flex: 1; }
   .row-actions > .btn { flex: 1 1 100%; }
   h1 { font-size: clamp(34px, 10.5vw, 46px); }
-  .sample { font-size: 8.5px; transform: rotate(-1.5deg); }
-  .sample .r { grid-template-columns: 40px 1fr 40px 18px 1fr 38px 8px; gap: 4px; }
+  .orbits { max-width: 300px; }
 
   .hero { grid-template-columns: minmax(0, 1fr); gap: 0; padding-block: 0 4px; min-height: 0; }
   .hero-art { order: -1; min-height: 0; height: min(72vw, 300px); margin-bottom: -40px; }
@@ -391,7 +396,7 @@ footer { padding-block: 24px 40px; font-family: var(--f-mono); font-size: 11px; 
 #splash .orb { position: relative; width: 120px; height: 120px; }
 #splash .ring { position: absolute; inset: 0; border: 1.5px solid var(--line-hi); border-radius: 50%; }
 #splash .ring.r2 { inset: 22px; border-color: var(--line); }
-#splash .sun { position: absolute; left: 50%; top: 50%; width: 30px; height: 30px; margin: -15px; color: var(--ice); filter: drop-shadow(0 0 12px rgba(159,220,255,.7)); }
+#splash .sun { position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px; border-radius: 16px; box-shadow: 0 0 28px rgba(159,220,255,.35); }
 #splash .moon { position: absolute; inset: 0; animation: spin 2.4s linear infinite; }
 #splash .moon::after { content: ""; position: absolute; left: 50%; top: -4px; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: var(--now); box-shadow: 0 0 10px var(--now); }
 #splash .name { font: 700 20px var(--f-display); letter-spacing: .02em; color: var(--fg); }
@@ -403,7 +408,7 @@ footer { padding-block: 24px 40px; font-family: var(--f-mono); font-size: 11px; 
 <body data-screen="welcome" data-tab="today">
 <div id="splash" role="status" aria-label="Loading Schedule Scanner">
   <div class="orb"><div class="ring"></div><div class="ring r2"></div><div class="moon"></div>
-    <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z"/></svg></div>
+    <img class="sun" src="icon-192.png" alt=""></div>
   <div class="name">Schedule Scanner</div><div class="sub">Works offline</div>
 </div>
 <script>setTimeout(function(){var s=document.getElementById("splash");if(s)s.classList.add("gone");},4000);</script>
@@ -432,18 +437,43 @@ footer { padding-block: 24px 40px; font-family: var(--f-mono); font-size: 11px; 
       </div>
     </div>
     <div class="welcome-art" aria-hidden="true">
-      <div class="sample card">
-        <div class="scanline"></div>
-        <div class="t">Full Term (Aug 10, 2026 to Dec 18, 2026)</div>
-        <div class="r"><span>MATH 101</span><span>College Algebra</span><span>A1</span><span>Mo</span><span>08:00 AM - 09:30 AM</span><span>R-101</span><span>3</span></div>
-        <div class="r"><span></span><span></span><span></span><span>We</span><span>08:00 AM - 09:30 AM</span><span>R-101</span><span></span></div>
-        <div class="r"><span>ENG 102</span><span>Purposive Communication</span><span>B2</span><span>Tu</span><span>10:00 AM - 11:30 AM</span><span>R-204</span><span>3</span></div>
-        <div class="r"><span></span><span></span><span></span><span>Th</span><span>10:00 AM - 11:30 AM</span><span>R-204</span><span></span></div>
-        <div class="r"><span>SCI 110</span><span>General Chemistry</span><span>A1L</span><span>Tu</span><span>01:00 PM - 04:00 PM</span><span>LAB-3</span><span>4</span></div>
-        <div class="r"><span></span><span></span><span></span><span>Fr</span><span>01:00 PM - 02:00 PM</span><span>R-310</span><span></span></div>
-        <div class="r"><span>PE 001</span><span>Physical Fitness</span><span>C4</span><span>Sa</span><span>07:00 AM - 09:00 AM</span><span>GYM</span><span>2</span></div>
-      </div>
-      <div class="sample-cap">The schedule table format this app reads</div>
+      <svg class="orbits" viewBox="0 0 400 400" role="img" aria-label="Your courses orbiting your schedule">
+        <defs><radialGradient id="coreGlow"><stop offset="0" stop-color="#9fdcff" stop-opacity=".45"/><stop offset="1" stop-color="#9fdcff" stop-opacity="0"/></radialGradient></defs>
+        <circle class="ring" cx="200" cy="200" r="92"/><circle class="ring" cx="200" cy="200" r="138"/><circle class="ring" cx="200" cy="200" r="184"/>
+        <circle cx="200" cy="200" r="90" fill="url(#coreGlow)"/>
+        <image class="core" href="icon-512.png" x="150" y="150" width="100" height="100"/>
+        <g class="spin s1"><g class="keep" style="color:#ff7aa8">
+          <circle cx="270.5" cy="140.9" r="9" fill="#ff7aa8" opacity=".95"/>
+          <circle cx="270.5" cy="140.9" r="15" fill="#ff7aa8" opacity=".18"/>
+          <g class="chip"><rect x="247.7" y="155.9" width="45.6" height="20" rx="10"/><text x="270.5" y="169.9" text-anchor="middle">MATH</text></g>
+        </g></g>
+        <g class="spin s1"><g class="keep" style="color:#ffc46b">
+          <circle cx="129.5" cy="259.1" r="7" fill="#ffc46b" opacity=".95"/>
+          <circle cx="129.5" cy="259.1" r="13" fill="#ffc46b" opacity=".18"/>
+          <g class="chip"><rect x="114.1" y="272.1" width="30.8" height="20" rx="10"/><text x="129.5" y="286.1" text-anchor="middle">PE</text></g>
+        </g></g>
+        <g class="spin s2"><g class="keep" style="color:#9fdcff">
+          <circle cx="319.5" cy="269.0" r="11" fill="#9fdcff" opacity=".95"/>
+          <circle cx="319.5" cy="269.0" r="17" fill="#9fdcff" opacity=".18"/>
+          <g class="chip"><rect x="300.4" y="286.0" width="38.2" height="20" rx="10"/><text x="319.5" y="300.0" text-anchor="middle">ENG</text></g>
+        </g></g>
+        <g class="spin s2"><g class="keep" style="color:#aa96ff">
+          <circle cx="80.5" cy="131.0" r="10" fill="#aa96ff" opacity=".95"/>
+          <circle cx="80.5" cy="131.0" r="16" fill="#aa96ff" opacity=".18"/>
+          <g class="chip"><rect x="61.4" y="147.0" width="38.2" height="20" rx="10"/><text x="80.5" y="161.0" text-anchor="middle">SCI</text></g>
+        </g></g>
+        <g class="spin s3"><g class="keep" style="color:#7dffc4">
+          <circle cx="137.1" cy="27.1" r="8" fill="#7dffc4" opacity=".95"/>
+          <circle cx="137.1" cy="27.1" r="14" fill="#7dffc4" opacity=".18"/>
+          <g class="chip"><rect x="114.3" y="41.1" width="45.6" height="20" rx="10"/><text x="137.1" y="55.1" text-anchor="middle">HIST</text></g>
+        </g></g>
+        <g class="spin s3"><g class="keep" style="color:#ff9b6b">
+          <circle cx="232.0" cy="381.2" r="9" fill="#ff9b6b" opacity=".95"/>
+          <circle cx="232.0" cy="381.2" r="15" fill="#ff9b6b" opacity=".18"/>
+          <g class="chip"><rect x="216.6" y="396.2" width="30.8" height="20" rx="10"/><text x="232.0" y="410.2" text-anchor="middle">CS</text></g>
+        </g></g>
+      </svg>
+      <div class="sample-cap">Scan once. Every class falls into orbit.</div>
     </div>
   </div>
 </div></div>
