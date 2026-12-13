@@ -9,3 +9,6 @@ android/signing.properties
 *.idsig
 .DS_Store
 Thumbs.db
+
+# firebase
+.firebase/
