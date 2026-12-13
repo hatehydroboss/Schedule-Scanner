@@ -51,7 +51,7 @@ public class AlarmReceiver extends BroadcastReceiver {
                 Scheduler.flags());
         Notification.Builder b = Build.VERSION.SDK_INT >= 26 ? new Notification.Builder(ctx, CHANNEL) : new Notification.Builder(ctx);
         b.setSmallIcon(R.drawable.ic_stat_star)
-                .setColor(0xFF9FDCFF)
+                .setColor(0xFFFF2E44)
                 .setContentTitle("Your term is over")
                 .setContentText("Scan your new registration form to set up next term's schedule.")
                 .setStyle(new Notification.BigTextStyle().bigText("Scan your new registration form to set up next term's schedule, reminders and widget."))
@@ -70,7 +70,7 @@ public class AlarmReceiver extends BroadcastReceiver {
         ch.enableVibration(true);
         ch.setVibrationPattern(new long[]{0, 250, 150, 250});
         ch.enableLights(true);
-        ch.setLightColor(0xFF9FDCFF);
+        ch.setLightColor(0xFFFF2E44);
         ch.setSound(RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION),
                 new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_NOTIFICATION_EVENT)
                         .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build());

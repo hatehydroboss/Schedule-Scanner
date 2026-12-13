@@ -490,12 +490,12 @@
   }
 
   function renderOrbit() {
-    var svg = '<defs><radialGradient id="pl" cx="38%" cy="35%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#9fdcff"/><stop offset=".75" stop-color="#4d78ff"/><stop offset="1" stop-color="#1a2366"/></radialGradient>' +
-      '<radialGradient id="halo"><stop offset="0" stop-color="#6f8cff" stop-opacity=".45"/><stop offset="1" stop-color="#6f8cff" stop-opacity="0"/></radialGradient>' +
+    var svg = '<defs><radialGradient id="pl" cx="38%" cy="35%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#ff2e44"/><stop offset=".75" stop-color="#fa2e40"/><stop offset="1" stop-color="#4b3537"/></radialGradient>' +
+      '<radialGradient id="halo"><stop offset="0" stop-color="#fa2e40" stop-opacity=".45"/><stop offset="1" stop-color="#fa2e40" stop-opacity="0"/></radialGradient>' +
       '<filter id="gl" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="3"/></filter></defs>' +
       '<circle cx="200" cy="200" r="150" fill="url(#halo)"/>';
     var rings = [{ rx: 178, ry: 62, rot: -18 }, { rx: 140, ry: 48, rot: -18 }, { rx: 104, ry: 36, rot: -18 }];
-    rings.forEach(function (r) { svg += '<ellipse cx="200" cy="200" rx="' + r.rx + '" ry="' + r.ry + '" transform="rotate(' + r.rot + ' 200 200)" fill="none" stroke="rgba(160,190,255,.22)" stroke-width="1"/>'; });
+    rings.forEach(function (r) { svg += '<ellipse cx="200" cy="200" rx="' + r.rx + '" ry="' + r.ry + '" transform="rotate(' + r.rot + ' 200 200)" fill="none" stroke="rgba(250, 46, 64, .22)" stroke-width="1"/>'; });
     svg += '<circle cx="200" cy="200" r="44" fill="url(#pl)"/>';
     var n = schedule.courses.length;
     schedule.courses.forEach(function (c, i) {
@@ -597,7 +597,7 @@
   function renderNext() {
     var box = $('next'), occ = occurrencesFrom(now, 21), lbl = box.querySelector('.label');
     if (!occ.length) {
-      box.classList.remove('live'); box.style.setProperty('--c', '#9fdcff');
+      box.classList.remove('live'); box.style.setProperty('--c', '#ff2e44');
       lbl.textContent = S.length ? 'Term over' : 'No classes yet';
       box.querySelector('.what').textContent = S.length ? 'Scan your new schedule' : 'Add class times';
       box.querySelector('.when').textContent = S.length && schedule.term ? 'The term ended ' + shortDate(schedule.term.end) : '';
@@ -697,7 +697,7 @@
     function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
     for (var i = 0; i < n; i++) {
       var x = rnd() * w, y = rnd() * h, r = rnd() * 1.1 + .2, a = rnd() * .6 + .15;
-      ctx.fillStyle = 'rgba(200,220,255,' + a + ')'; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = (i % 4 === 0 ? 'rgba(255,46,68,' : 'rgba(245,235,236,') + a + ')'; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
     }
   }
   draw(); window.addEventListener('resize', draw);

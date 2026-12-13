@@ -87,8 +87,8 @@ final class Schedule {
             JSONArray cs = o.optJSONArray("courses");
             for (int i = 0; cs != null && i < cs.length(); i++) {
                 JSONObject c = cs.getJSONObject(i);
-                int color = 0xFF9FDCFF;
-                try { color = Color.parseColor(c.optString("color", "#9fdcff")); } catch (IllegalArgumentException ignored) {}
+                int color = 0xFFFF2E44;
+                try { color = Color.parseColor(c.optString("color", "#ff2e44")); } catch (IllegalArgumentException ignored) {}
                 String title = c.optString("title", "");
                 String shortName = c.optString("short", "");
                 if (shortName.isEmpty()) shortName = title.isEmpty() ? c.optString("code", "Class") : title;

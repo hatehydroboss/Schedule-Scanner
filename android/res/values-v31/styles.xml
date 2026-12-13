@@ -6,7 +6,7 @@
         <item name="android:colorBackground">@color/night</item>
         <item name="android:statusBarColor">@color/night</item>
         <item name="android:navigationBarColor">@color/navbar</item>
-        <item name="android:colorAccent">#9FDCFF</item>
+        <item name="android:colorAccent">#FF2E44</item>
         <item name="android:windowSplashScreenBackground">@color/night</item>
         <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_launcher_fg</item>
         <item name="android:windowSplashScreenIconBackgroundColor">@color/iconbg</item>

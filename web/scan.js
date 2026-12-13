@@ -319,7 +319,7 @@
 
   /* ------------------------------------------------------------------ rows -> courses */
 
-  var PALETTE = ['#5fb8ff', '#8f8bff', '#4d78ff', '#58e1e0', '#ff7aa8', '#c39bff', '#ffb36b', '#d9e6ff', '#7ee08a', '#ffd86b', '#ff9a7a', '#9ad7ff'];
+  var PALETTE = ['#ff2e44', '#e8e4e5', '#ff8a96', '#8c7bff', '#c2122f', '#b9b2b4', '#ff5c39', '#5aa9ff', '#ffb3bb', '#ffc46b', '#d94a8c', '#7d7577'];
 
   function buildSchedule(rows) {
     var courses = [], cur = null, term = null, terms = [], total = null, seenTotal = false;

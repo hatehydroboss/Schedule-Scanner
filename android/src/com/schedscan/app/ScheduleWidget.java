@@ -122,8 +122,8 @@ public class ScheduleWidget extends AppWidgetProvider {
             v.setTextViewText(R.id.name, none ? "No schedule yet" : "No classes soon");
             v.setTextViewText(R.id.time, none ? "Tap to scan yours"
                     : Schedule.termOver(ctx, now) ? "Term over · tap to scan new schedule" : "Nothing in the next 2 weeks");
-            v.setTextColor(R.id.label, 0xFF9FDCFF);
-            v.setInt(R.id.dot, "setColorFilter", 0xFF9FDCFF);
+            v.setTextColor(R.id.label, 0xFFFF2E44);
+            v.setInt(R.id.dot, "setColorFilter", 0xFFFF2E44);
             if (size != SMALL) { v.setTextViewText(R.id.meta, ""); v.setTextViewText(R.id.day, ""); }
             if (size == LARGE) { v.removeAllViews(R.id.list); v.setViewVisibility(R.id.empty, View.GONE); v.setTextViewText(R.id.later, ""); }
             return v;
@@ -134,7 +134,7 @@ public class ScheduleWidget extends AppWidgetProvider {
         v.setInt(R.id.dot, "setColorFilter", c.color);
         v.setTextViewText(R.id.name, c.shortName);
         v.setTextViewText(R.id.label, s.live ? "IN CLASS NOW" : "NEXT CLASS");
-        v.setTextColor(R.id.label, s.live ? 0xFFFF7AA8 : 0xFF9FDCFF);
+        v.setTextColor(R.id.label, s.live ? 0xFFFFFFFF : 0xFFFF2E44);
 
         if (size == SMALL) {
             v.setTextViewText(R.id.time, AlarmReceiver.join(s.live ? "until " + Schedule.time(mt.endMin) : Schedule.time(mt.startMin), mt.room));

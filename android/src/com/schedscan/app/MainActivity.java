@@ -31,7 +31,7 @@ import java.io.InputStream;
  */
 public class MainActivity extends Activity {
     private static final String HOST = "appassets.local";
-    private static final int NIGHT = 0xFF050716;
+    private static final int NIGHT = 0xFF0a0708;
     private static final int REQ_PICK = 11, REQ_CAMERA = 12;
     private WebView web;
     private ValueCallback<Uri[]> pending;
@@ -41,7 +41,7 @@ public class MainActivity extends Activity {
         super.onCreate(state);
         Window w = getWindow();
         w.setStatusBarColor(NIGHT);
-        w.setNavigationBarColor(0xFF070A20);
+        w.setNavigationBarColor(0xFF0E0A0B);
 
         web = new WebView(this);
         web.setBackgroundColor(NIGHT);
