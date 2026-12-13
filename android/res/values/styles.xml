@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="night">#050716</color>
+    <color name="navbar">#070A20</color>
+    <color name="iconbg">#0A0F33</color>
+    <style name="AppTheme" parent="@android:style/Theme.Material.NoActionBar">
+        <!-- Splash: the window background is drawn before any app code runs -->
+        <item name="android:windowBackground">@drawable/splash</item>
+        <item name="android:colorBackground">@color/night</item>
+        <item name="android:statusBarColor">@color/night</item>
+        <item name="android:navigationBarColor">@color/navbar</item>
+        <item name="android:colorAccent">#9FDCFF</item>
+    </style>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 12+: never copy a schedule to the cloud or to a new phone; each install starts empty. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="root" path="." /><exclude domain="sharedpref" path="." /><exclude domain="database" path="." /><exclude domain="file" path="." />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="root" path="." /><exclude domain="sharedpref" path="." /><exclude domain="database" path="." /><exclude domain="file" path="." />
+    </device-transfer>
+</data-extraction-rules>

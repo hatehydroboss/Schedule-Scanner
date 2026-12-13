@@ -1,0 +1,11 @@
+# build output
+android/build/
+
+# signing secrets — never commit
+*.keystore
+*.jks
+android/signing.properties
+
+*.idsig
+.DS_Store
+Thumbs.db
